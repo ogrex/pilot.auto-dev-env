@@ -18,6 +18,7 @@ x-common: &autoware_base
     - ${DDS_PATH}:${DDS_PATH}
     - /opt/autoware:/opt/autoware
     - ~/.webauto:/home/autoware/.webauto
+    - ~/.ros/log:/home/autoware/.ros/log
     # - mlmodels_data:/opt/autoware/mlmodels
   deploy:
     resources:

@@ -48,6 +48,7 @@ echo "  DDS_PATH: ${dds_path}"
 # --- compose 環境変数設定 ---
 export IMAGE_NAME="$image"
 export DDS_PATH="$dds_path"
+export RMW_IMPLEMENTATION="rmw_cyclonedds_cpp"
 
 # --- 古いコンテナを消してから起動（必須） ---
 docker compose down --remove-orphans

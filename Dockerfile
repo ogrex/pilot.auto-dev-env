@@ -1,5 +1,5 @@
 # ベースイメージ指定
-ARG base
+ARG base=ubuntu:22.04
 FROM ${base}
 
 # 変数
@@ -21,6 +21,7 @@ ssh-keyscan github.com >> /root/.ssh/known_hosts
 # --- ② debug_toolsをリポジトリから取得 ---
 COPY repos/debug_tools.repos /tmp/debug_tools.repos
 RUN --mount=type=ssh  \
+    git config --global --add safe.directory /home/${user}/autoware.proj/tools/debug_tools && \
     mkdir -p /home/${user}/autoware.proj/tools && \
     cd /home/${user}/autoware.proj && \
     vcs import tools < /tmp/debug_tools.repos && \
